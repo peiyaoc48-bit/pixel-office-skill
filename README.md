@@ -18,11 +18,17 @@ An agent skill (SKILL.md) that draws your parallel sessions as a little pixel-ar
 
 ### 安装
 
-需要 Python 3。把本仓库下载（解压）到本地，然后三选一：
+需要 Python 3。会用 git 的话一行装完：
+
+```bash
+git clone https://github.com/peiyaoc48-bit/pixel-office-skill.git && python3 pixel-office-skill/install.py
+```
+
+不会的话，[下载 ZIP](https://github.com/peiyaoc48-bit/pixel-office-skill/archive/refs/heads/main.zip) 解压，然后三选一：
 
 1. **双击安装**：Mac 双击 `install.command`，Windows 双击 `install.bat`。Mac 提示「无法验证开发者」时，到「系统设置 → 隐私与安全性」里点「仍要打开」。
 2. **命令行**：`python3 install.py`（加 `--dry-run` 只看不装）
-3. **让你的 AI 装**：把仓库文件夹或链接给它，说「按 AGENTS.md 安装这个技能」
+3. **让你的 AI 装**：对它说「按 AGENTS.md 安装 https://github.com/peiyaoc48-bit/pixel-office-skill」
 
 安装脚本会自动识别你装了哪些工具：
 
@@ -68,11 +74,17 @@ The page labels are currently **Chinese only**; your own data can be in any lang
 
 ### Install
 
-Requires Python 3. Download (and unzip) this repository, then pick one:
+Requires Python 3. With git, one line:
+
+```bash
+git clone https://github.com/peiyaoc48-bit/pixel-office-skill.git && python3 pixel-office-skill/install.py
+```
+
+Otherwise [download the ZIP](https://github.com/peiyaoc48-bit/pixel-office-skill/archive/refs/heads/main.zip), unzip, then pick one:
 
 1. **Double-click** `install.command` (macOS; if blocked, allow it under System Settings → Privacy & Security) or `install.bat` (Windows)
 2. **Command line:** `python3 install.py` (`--dry-run` to preview)
-3. **Ask your AI:** give it the folder or link and say "install this skill following AGENTS.md"
+3. **Ask your AI:** "install https://github.com/peiyaoc48-bit/pixel-office-skill following its AGENTS.md"
 
 The installer detects your tools: Claude Code → `~/.claude/skills/`; Cursor, Codex, Grok Build → `~/.agents/skills/`; WorkBuddy → `~/.workbuddy/skills/`. For anything else use `--dir`. Restart the tool and say "make me a pixel office dashboard".
 
