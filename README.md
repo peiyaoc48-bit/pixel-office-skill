@@ -1,7 +1,7 @@
 # 像素小办公室 · Pixel Office
 
-一个 Claude Code skill：把你同时开着的多个会话，画成一间像素风小办公室。
-A Claude Code skill that draws your many parallel sessions as a little pixel-art office.
+一个 AI 技能（SKILL.md 格式）：把你同时开着的多个会话，画成一间像素风小办公室。支持 Claude Code、Cursor、Codex、Grok Build、WorkBuddy。
+An agent skill (SKILL.md) that draws your parallel sessions as a little pixel-art office. Works with Claude Code, Cursor, Codex, Grok Build and WorkBuddy.
 
 ![示例效果 / Demo (fictional data)](docs/screenshot.png)
 
@@ -18,19 +18,23 @@ A Claude Code skill that draws your many parallel sessions as a little pixel-art
 
 ### 安装
 
-需要 Python 3。收集会话和额度用到 Claude 桌面应用（Code 标签页）自带的工具。
+需要 Python 3。把本仓库下载（解压）到本地，然后三选一：
 
-把本仓库下载到本地后，在仓库根目录执行：
+1. **双击安装**：Mac 双击 `install.command`，Windows 双击 `install.bat`。Mac 提示「无法验证开发者」时，到「系统设置 → 隐私与安全性」里点「仍要打开」。
+2. **命令行**：`python3 install.py`（加 `--dry-run` 只看不装）
+3. **让你的 AI 装**：把仓库文件夹或链接给它，说「按 AGENTS.md 安装这个技能」
 
-```bash
-mkdir -p ~/.claude/skills
-```
+安装脚本会自动识别你装了哪些工具：
 
-```bash
-cp -r pixel-office ~/.claude/skills/
-```
+| 工具 | 复制到 |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Cursor、Codex、Grok Build | `~/.agents/skills/` |
+| WorkBuddy | `~/.workbuddy/skills/`（也可以把 `pixel-office` 文件夹压缩后在技能管理里导入） |
 
-新开一个会话，说「帮我做个小办公室看板」。之后说「更新小办公室」即可。
+其他工具用 `--dir 它的技能目录`。装完重启工具，说「帮我做个小办公室看板」，之后说「更新小办公室」。
+
+**注意**：Claude 桌面应用里能自动读取会话和额度；其他工具读不到时，AI 会问你有哪些工作线。只能聊天、不能读写文件和运行命令的机器人用不了。
 
 ### 先看看效果
 
@@ -45,7 +49,7 @@ open demo.html
 ### 可选功能
 
 - 发布成私密网页
-- 装成 Mac 桌面小组件（需要 [Übersicht](https://tracesof.net/uebersicht/)，Claude 安装前会先问你）
+- 装成 Mac 桌面小组件（需要 [Übersicht](https://tracesof.net/uebersicht/)，AI 安装前会先问你）
 
 ### 隐私
 
@@ -64,19 +68,15 @@ The page labels are currently **Chinese only**; your own data can be in any lang
 
 ### Install
 
-Requires Python 3. Collecting sessions and usage relies on tools built into the Claude desktop app (Code tab).
+Requires Python 3. Download (and unzip) this repository, then pick one:
 
-Download this repository, then from its root run:
+1. **Double-click** `install.command` (macOS; if blocked, allow it under System Settings → Privacy & Security) or `install.bat` (Windows)
+2. **Command line:** `python3 install.py` (`--dry-run` to preview)
+3. **Ask your AI:** give it the folder or link and say "install this skill following AGENTS.md"
 
-```bash
-mkdir -p ~/.claude/skills
-```
+The installer detects your tools: Claude Code → `~/.claude/skills/`; Cursor, Codex, Grok Build → `~/.agents/skills/`; WorkBuddy → `~/.workbuddy/skills/`. For anything else use `--dir`. Restart the tool and say "make me a pixel office dashboard".
 
-```bash
-cp -r pixel-office ~/.claude/skills/
-```
-
-Start a new session and say "make me a pixel office dashboard". Later, "update my pixel office".
+Sessions and usage are collected automatically only in the Claude desktop app; elsewhere the AI uses what its platform offers or asks you. Chat-only bots that cannot touch files or run commands will not work.
 
 ### Try the demo
 
@@ -91,7 +91,7 @@ open demo.html
 ### Optional extras
 
 - Publish as a private web page
-- Mac desktop widget via [Übersicht](https://tracesof.net/uebersicht/) (Claude asks before installing anything)
+- Mac desktop widget via [Übersicht](https://tracesof.net/uebersicht/) (the AI asks before installing anything)
 
 ### Privacy
 
@@ -101,9 +101,11 @@ The generated `data.json` and page contain your session titles and tasks; they l
 
 ```
 pixel-office/
-  SKILL.md                    Claude 的操作步骤 / instructions for Claude
+  SKILL.md                    AI 的操作步骤 / instructions for the agent
   assets/template.html        页面模板 / page template
   assets/data.example.json    示例数据 / sample data
   assets/ubersicht-widget.jsx 桌面小组件 / desktop widget
   scripts/build.py            data.json → index.html
+install.py                    一键安装 / installer (.command, .bat 双击版)
+AGENTS.md                     给 AI 的安装说明 / install notes for agents
 ```

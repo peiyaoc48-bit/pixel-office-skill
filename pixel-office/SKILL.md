@@ -1,13 +1,13 @@
 ---
 name: pixel-office
-description: 把多个 Claude 会话画成一间像素小办公室看板（每条工作线一个小人，显示等你回复/干活中/休息中、额度和完成墙）。当用户说"小办公室""像素办公室""把我的会话做成看板""更新看板""pixel office"时使用。Turns the user's Claude Code sessions into a pixel-art office dashboard.
+description: 把多个 AI 会话/工作线画成一间像素小办公室看板（每条工作线一个小人，显示等你回复/干活中/休息中、额度和完成墙）。当用户说"小办公室""像素办公室""把我的会话做成看板""更新看板""pixel office"时使用。Turns the user's parallel AI agent sessions or workstreams into a pixel-art office dashboard.
 ---
 
 # 像素小办公室
 
 页面只负责渲染。你的工作是收集信息、写 `data.json`，再用脚本生成页面。**不要手改生成的 HTML，也不要改模板来塞数据。**
 
-下文 `<skill>` 指本文件所在目录。输出目录默认是 `~/pixel-office/`（用户指定了别处就用别处）。
+适用于任何能读写文件、运行 Python 的 AI 工具。下文 `<skill>` 指本文件所在目录；Windows 上把 `python3` 换成 `python`。输出目录默认是 `~/pixel-office/`（用户指定了别处就用别处）。
 
 ## 隐私规则（先读）
 
@@ -23,14 +23,22 @@ description: 把多个 Claude 会话画成一间像素小办公室看板（每�
 
 ### 2. 收集会话和额度
 
-这两个工具来自 Claude 桌面应用；没有加载时先用 ToolSearch 加载。
+按你所在的工具选一种方式。
+
+**A. Claude 桌面应用**（有下面这些工具时；没有加载就先用 ToolSearch 加载）：
 
 - `mcp__ccd_session_mgmt__list_sessions`（`{"limit": 40}`）：拿标题、`state`、`isRunning`、`lastActivityAt`、`link`。结果里不含当前会话。
 - `mcp__ccd_session_mgmt__get_usage`：`plan.windows[]` 的 `label`、`percentUsed`、`resetsAt` 对应 `quota[]`。重置时间换成用户本地时间。`status` 不是 `ok` 就让 `quota` 为空。
 - 需要模型名时对该会话调 `mcp__ccd_session_mgmt__get_session`；拿不到就省略 `model`，不要猜。
 - 只有标题看不出在做什么时，再用 `mcp__ccd_session_mgmt__list_events` 看最近几条。
 
-没有这些工具（例如纯终端环境）时，请用户口述有哪几条工作线，额度留空。
+**B. 其他工具**（Cursor、Codex、Grok、WorkBuddy 等）：
+
+- 你的平台提供查看会话/任务列表或用量的功能，就用它。
+- 没有的话，请用户口述有哪几条工作线、各自状态。
+- 不要为了凑数据去翻用户的本地聊天记录或数据库，除非用户明确同意。
+- 拿不到的额度、模型名、链接一律留空，**不要编**。
+- `session.title` 写对话或任务的名字即可。
 
 ### 3. 分区
 
@@ -42,7 +50,7 @@ description: 把多个 Claude 会话画成一间像素小办公室看板（每�
 
 ### 4. 判断状态
 
-按顺序匹配第一条：
+按顺序匹配第一条（下表字段名是 A 的；B 按同样的含义判断：等用户 / 正在跑 / 其他）：
 
 | 条件 | `status` |
 |---|---|
@@ -69,7 +77,7 @@ description: 把多个 Claude 会话画成一间像素小办公室看板（每�
 | `done[]` | `{date: "YYYY-MM-DD", tag, text}` |
 
 - 颜色只认 `#rgb` / `#rrggbb`；链接只认 `http`、`https`、`claude` 开头。
-- `session.url` 直接用 `list_sessions` 返回的 `link`，没有就留空字符串。
+- `session.url` 用平台给出的会话链接（A 是 `list_sessions` 返回的 `link`），没有就留空字符串。
 - `next` 写一件具体的、今天能做的事。
 - `done` 只记确实做完的事，**只追加，不删旧的**。
 - `progress` 只在有真实数字时写。
@@ -90,7 +98,7 @@ python3 <skill>/scripts/build.py <skill>/assets/data.example.json -o /tmp/pixel-
 
 ## 可选：发布成网页
 
-只在用户要求时做。先告诉用户页面里包含哪些信息（会话标题、任务、完成记录），确认后再发布成 Artifact（默认私密）。不要发到公开托管服务。`claude://` 链接在网页版里可能点不开。
+只在用户要求时做。先告诉用户页面里包含哪些信息（会话标题、任务、完成记录），确认后再用你平台的私密分享功能发布（Claude 里是 Artifact，默认私密）。不要发到公开托管服务。应用内链接在网页版里可能点不开。
 
 ## 可选：装成 Mac 桌面小组件（Übersicht）
 
@@ -110,4 +118,4 @@ ln -sf "$HOME/pixel-office/index.html" "$W/page.html"
 
 ## 可选：定时更新
 
-用户想每天自动更新时，用应用的定时任务功能，创建前先说清楚多久跑一次、会读什么。
+用户想每天自动更新时，用你平台的定时任务功能（没有就告诉用户做不到），创建前先说清楚多久跑一次、会读什么。
