@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+# private output, never commit
+data.json
+index.html
+demo.html

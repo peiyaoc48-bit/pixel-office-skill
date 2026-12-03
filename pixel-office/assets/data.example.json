@@ -1,0 +1,71 @@
+{
+  "title": "小林的小办公室",
+  "updatedAt": "12-03 09:00",
+  "footer": "每天早上更新一次。想派活，跟总控会话说一句；做完的事会钉到完成墙上。",
+  "since": { "date": "2026-11-02", "label": "开工" },
+  "quota": [
+    { "label": "5 小时额度", "percent": 42, "reset": "15:00 重置" },
+    { "label": "本周额度", "percent": 28, "reset": "周二重置" }
+  ],
+  "events": [{ "name": "版本发布", "date": "2026-12-18" }],
+  "zones": [
+    { "id": "product", "name": "产品区", "badge": { "text": "DEMO", "color": "#2f8a57" } },
+    { "id": "content", "name": "创作角", "badge": { "text": "创作", "color": "#c2448f" } },
+    { "id": "study", "name": "学习角", "badge": { "text": "学习", "color": "#3d6fb6" } }
+  ],
+  "workers": [
+    {
+      "id": "web", "zone": "product", "name": "网页改版", "color": "#e07a3f", "status": "wait", "model": "Opus",
+      "session": { "title": "首页改版", "url": "" },
+      "next": "在两版首屏里挑一个（约 5 分钟）",
+      "progress": { "done": 7, "total": 10, "label": "页面已改完" },
+      "notes": ["还剩价格页、帮助页", "卡点：导航文案没定"]
+    },
+    {
+      "id": "api", "zone": "product", "name": "接口测试", "color": "#4a8fd4", "status": "go", "model": "Sonnet", "glasses": true,
+      "session": { "title": "订单接口回归", "url": "" },
+      "next": "跑完剩下的回归用例",
+      "progress": { "done": 24, "total": 40, "label": "用例通过" },
+      "notes": ["超时用例偶发失败，正在复现"]
+    },
+    {
+      "id": "docs", "zone": "product", "name": "使用文档", "color": "#8a5cc7", "status": "rest", "model": "Haiku",
+      "session": { "title": "帮助中心", "url": "" },
+      "next": "补一节「常见问题」",
+      "notes": []
+    },
+    {
+      "id": "data", "zone": "product", "name": "数据周报", "color": "#2f9e8f", "status": "go", "model": "Sonnet",
+      "session": { "title": "周报自动化", "url": "" },
+      "next": "把图表换成新口径",
+      "notes": ["周五前发出"]
+    },
+    {
+      "id": "blog", "zone": "content", "name": "博客", "color": "#d0453a", "hair": "#f2d16b", "hairStyle": "long", "status": "wait", "model": "Opus",
+      "session": { "title": "年终总结草稿", "url": "" },
+      "next": "看一眼开头三段",
+      "notes": []
+    },
+    {
+      "id": "lang", "zone": "study", "name": "日语打卡", "color": "#c9a227", "status": "rest", "model": "Haiku",
+      "session": { "title": "每日单词", "url": "" },
+      "next": "背 20 个新词",
+      "progress": { "done": 12, "total": 30, "label": "连续打卡" },
+      "notes": []
+    }
+  ],
+  "side": [
+    { "title": "健身", "color": "#38a856", "text": "本周还差一次", "session": { "title": "训练记录", "url": "" } },
+    { "title": "旅行", "color": "#f2b632", "text": "周末前订好车票", "session": { "title": "行程清单", "url": "" } }
+  ],
+  "tags": { "life": { "label": "生活", "color": "#d6f2cf" } },
+  "done": [
+    { "date": "2026-12-03", "tag": "web", "text": "首页首屏出了两版方案" },
+    { "date": "2026-12-03", "tag": "api", "text": "订单接口用例补到 40 条" },
+    { "date": "2026-12-02", "tag": "data", "text": "周报脚本跑通，一键出图" },
+    { "date": "2026-12-02", "tag": "life", "text": "体检预约好了" },
+    { "date": "2026-12-01", "tag": "docs", "text": "快速上手指南发布" },
+    { "date": "2026-12-01", "tag": "blog", "text": "列好年终总结提纲" },
+    { "date": "2026-11-27", "tag": "lang", "text": "五十音图复习完一轮" }
+  ]
+}
