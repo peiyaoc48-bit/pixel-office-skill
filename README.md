@@ -109,3 +109,7 @@ pixel-office/
 install.py                    一键安装 / installer (.command, .bat 双击版)
 AGENTS.md                     给 AI 的安装说明 / install notes for agents
 ```
+
+## License
+
+[MIT](LICENSE)
